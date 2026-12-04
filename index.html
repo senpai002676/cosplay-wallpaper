@@ -3,53 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>cosplaywallpaper — HD Cosplay Girls Wallpapers</title>
-<meta name="description" content="Explore curated HD cosplay wallpapers for desktop and mobile. Free downloads, new wallpapers daily.">
+<title>cosplaywallpaper — HD Cosplay Girls Wallpapers & Albums</title>
+<meta name="description" content="Browse cosplay photo albums for desktop and mobile. Free downloads, new albums daily.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="nav">
-  <a class="logo" href="#">cosplay<span>wallpaper</span></a>
+  <a class="logo" href="#" id="home-link">cosplay<span>wallpaper</span></a>
   <nav>
-    <a href="#popular">Popular</a>
-    <a href="#newest">Newest</a>
+    <a href="#albums">Albums</a>
   </nav>
   <div class="search-box">
-    <input id="search" type="search" placeholder="Search wallpapers, tags, series…" autocomplete="off">
+    <input id="search" type="search" placeholder="Search cosplayer, character, series…" autocomplete="off">
   </div>
 </header>
 
 <section class="hero">
   <h1>cosplaywallpaper</h1>
-  <p>Explore curated HD backgrounds from your favorite cosplayers and characters — for desktop and mobile.</p>
+  <p>Browse cosplay photo albums — tap an album to open all its photos, swipe through them, and download your favourites.</p>
   <div class="hero-stats">
-    <span><strong id="stat-count">0</strong> wallpapers</span>
-    <span><strong>HD – 4K</strong> quality</span>
+    <span><strong id="stat-count">0</strong> albums</span>
+    <span><strong id="stat-photos">0</strong> photos</span>
     <span><strong>Free</strong> downloads</span>
   </div>
   <div class="filters">
-    <button class="chip active" data-device="all">All devices</button>
-    <button class="chip" data-device="Mobile">📱 Mobile</button>
-    <button class="chip" data-device="Desktop">🖥️ Desktop</button>
-    <select id="sort" aria-label="Sort wallpapers">
+    <select id="sort" aria-label="Sort albums">
       <option value="newest">Sort: Newest first</option>
-      <option value="popular">Sort: Most viewed</option>
-      <option value="res">Sort: Highest resolution</option>
+      <option value="photos">Sort: Most photos</option>
+      <option value="title">Sort: A–Z</option>
     </select>
   </div>
 </section>
 
 <main>
-  <section id="popular">
-    <h2>Popular Wallpapers</h2>
-    <div id="grid-popular" class="grid"></div>
+  <!-- Album gallery -->
+  <section id="albums">
+    <h2>Albums</h2>
+    <div id="grid-albums" class="grid albums-grid"></div>
+    <p id="no-results" class="no-results" hidden>No albums match your search. Try a different cosplayer, character or series.</p>
   </section>
-  <section id="newest">
-    <h2>Newest Wallpapers</h2>
-    <div id="grid-newest" class="grid"></div>
-    <nav id="pagination" class="pagination" aria-label="Wallpaper pages"></nav>
+
+  <!-- Single album view -->
+  <section id="album-view" hidden>
+    <button id="back-btn" class="btn ghost back-btn">← All albums</button>
+    <div class="album-header">
+      <img id="album-cover" alt="">
+      <div>
+        <h2 id="album-title"></h2>
+        <p id="album-meta" class="modal-meta"></p>
+        <p id="album-desc"></p>
+        <div id="album-tags" class="tag-cloud small-tags"></div>
+      </div>
+    </div>
+    <div id="grid-photos" class="grid photos-grid"></div>
   </section>
-  <p id="no-results" class="no-results" hidden>No wallpapers match your search. Try a different tag or keyword.</p>
 </main>
 
 <footer>
@@ -58,20 +65,20 @@
   <p class="small">© 2026 cosplaywallpaper</p>
 </footer>
 
-<!-- Detail modal -->
+<!-- Photo lightbox -->
 <div id="modal" class="modal" hidden>
   <div class="modal-backdrop" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true">
+  <div class="modal-card lightbox" role="dialog" aria-modal="true">
     <button class="modal-close" data-close aria-label="Close">✕</button>
+    <button id="prev-btn" class="lightbox-nav prev" aria-label="Previous photo">‹</button>
     <img id="modal-img" alt="">
-    <div class="modal-body">
+    <button id="next-btn" class="lightbox-nav next" aria-label="Next photo">›</button>
+    <div class="modal-body lightbox-body">
       <h3 id="modal-title"></h3>
       <p id="modal-meta" class="modal-meta"></p>
-      <p id="modal-desc"></p>
-      <div id="modal-tags" class="tag-cloud small-tags"></div>
       <div class="modal-actions">
-        <a id="modal-download" class="btn" download>⬇ Download original</a>
-        <button id="modal-copy" class="btn ghost">Copy page link</button>
+        <a id="modal-download" class="btn" download>⬇ Download</a>
+        <button id="modal-copy" class="btn ghost">Copy photo link</button>
       </div>
     </div>
   </div>
