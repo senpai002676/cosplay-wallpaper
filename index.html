@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cosplaywallpaper — HD Cosplay Girls Wallpapers</title>
+<meta name="description" content="Explore curated HD cosplay wallpapers for desktop and mobile. Free downloads, new wallpapers daily.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#">cosplay<span>wallpaper</span></a>
+  <nav>
+    <a href="#popular">Popular</a>
+    <a href="#newest">Newest</a>
+  </nav>
+  <div class="search-box">
+    <input id="search" type="search" placeholder="Search wallpapers, tags, series…" autocomplete="off">
+  </div>
+</header>
+
+<section class="hero">
+  <h1>cosplaywallpaper</h1>
+  <p>Explore curated HD backgrounds from your favorite cosplayers and characters — for desktop and mobile.</p>
+  <div class="hero-stats">
+    <span><strong id="stat-count">0</strong> wallpapers</span>
+    <span><strong>HD – 4K</strong> quality</span>
+    <span><strong>Free</strong> downloads</span>
+  </div>
+  <div class="filters">
+    <button class="chip active" data-device="all">All devices</button>
+    <button class="chip" data-device="Mobile">📱 Mobile</button>
+    <button class="chip" data-device="Desktop">🖥️ Desktop</button>
+    <select id="sort" aria-label="Sort wallpapers">
+      <option value="newest">Sort: Newest first</option>
+      <option value="popular">Sort: Most viewed</option>
+      <option value="res">Sort: Highest resolution</option>
+    </select>
+  </div>
+</section>
+
+<main>
+  <section id="popular">
+    <h2>Popular Wallpapers</h2>
+    <div id="grid-popular" class="grid"></div>
+  </section>
+  <section id="newest">
+    <h2>Newest Wallpapers</h2>
+    <div id="grid-newest" class="grid"></div>
+    <nav id="pagination" class="pagination" aria-label="Wallpaper pages"></nav>
+  </section>
+  <p id="no-results" class="no-results" hidden>No wallpapers match your search. Try a different tag or keyword.</p>
+</main>
+
+<footer>
+  <p><strong>cosplaywallpaper</strong> — cosplay wallpapers for personal use only.</p>
+  <p class="small">All photos belong to their respective cosplayers and photographers. If you are a rights holder and want an image removed or credited, contact us and it will be handled promptly.</p>
+  <p class="small">© 2026 cosplaywallpaper</p>
+</footer>
+
+<!-- Detail modal -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close aria-label="Close">✕</button>
+    <img id="modal-img" alt="">
+    <div class="modal-body">
+      <h3 id="modal-title"></h3>
+      <p id="modal-meta" class="modal-meta"></p>
+      <p id="modal-desc"></p>
+      <div id="modal-tags" class="tag-cloud small-tags"></div>
+      <div class="modal-actions">
+        <a id="modal-download" class="btn" download>⬇ Download original</a>
+        <button id="modal-copy" class="btn ghost">Copy page link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
